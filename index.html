@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Open Graph -->
+<meta property="og:title"       content="OT MCQ Quiz — BCA 4th Sem">
+<meta property="og:description" content="100 interactive OT questions with live feedback, scoring & animations.">
+<meta property="og:image"       content="https://babamosie333.github.io/Software-Engineering-MCQs-SET-4-SEM/og.png">
+<meta property="og:type"        content="website">
+
+<!-- Twitter Card -->
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="OT MCQ Quiz — BCA 4th Sem">
+<meta name="twitter:description" content="100 OT questions. Live feedback. Auto graded.">
+<meta name="twitter:image"       content="https://babamosie333.github.io/Software-Engineering-MCQs-SET-4-SEM/og.png">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Optimization Techniques — BCA 4th Sem Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{
+    --bg:#050a14;
+    --surface:#0b1526;
+    --card:#0f1e35;
+    --border:#1a3a5c;
+    --cyan:#00d4ff;
+    --cyan-dim:#0099bb;
+    --green:#00ff88;
+    --green-dim:#00aa55;
+    --red:#ff3355;
+    --red-dim:#aa1133;
+    --purple:#a855f7;
+    --text:#e0f0ff;
+    --text-muted:#6a9abf;
+    --gold:#ffd700;
+    --radius:14px;
+    --shadow:0 0 30px rgba(0,212,255,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Exo 2',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ── CANVAS PARTICLES ── */
+  #particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+  /* ── GRID OVERLAY ── */
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background:
+      linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);
+    background-size:60px 60px;
+    z-index:0;pointer-events:none;
+  }
+
+  /* ── WRAPPER ── */
+  .app{
+    position:relative;z-index:1;
+    max-width:860px;margin:0 auto;
+    padding:20px 16px 80px;
+  }
+
+  /* ── HEADER ── */
+  header{text-align:center;padding:40px 0 30px;}
+  .logo-line{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(22px,4vw,36px);
+    font-weight:900;
+    background:linear-gradient(90deg,var(--cyan),var(--purple),var(--cyan));
+    background-size:200%;
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    animation:gradShift 4s linear infinite;
+    letter-spacing:2px;
+  }
+  @keyframes gradShift{0%{background-position:0%}100%{background-position:200%}}
+  .sub-title{
+    font-family:'Exo 2',sans-serif;
+    font-size:13px;letter-spacing:4px;
+    color:var(--text-muted);text-transform:uppercase;margin-top:6px;
+  }
+  .divider{
+    width:180px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+    margin:18px auto;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar{
+    display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;
+  }
+  .stat-chip{
+    display:flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:999px;padding:7px 18px;font-size:13px;
+    font-family:'Orbitron',monospace;
+  }
+  .stat-chip i{color:var(--cyan);}
+  #score-val{color:var(--green);}
+  #q-counter{color:var(--cyan);}
+  #timer-val{color:var(--purple);}
+
+  /* ── PROGRESS ── */
+  .progress-wrap{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:999px;height:6px;overflow:hidden;margin-bottom:28px;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--cyan),var(--purple));
+    border-radius:999px;
+    transition:width .4s ease;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px 30px 28px;
+    box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+    animation:cardIn .4s ease;
+  }
+  @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .q-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  }
+  .q-label{
+    font-family:'Orbitron',monospace;
+    font-size:11px;letter-spacing:3px;color:var(--cyan);
+    text-transform:uppercase;margin-bottom:12px;
+  }
+  .unit-tag{
+    display:inline-block;
+    background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);
+    color:var(--purple);border-radius:999px;
+    font-size:11px;padding:3px 12px;letter-spacing:1px;
+    margin-bottom:14px;font-family:'Orbitron',monospace;
+  }
+  .q-text{
+    font-size:17px;font-weight:500;line-height:1.65;
+    color:var(--text);margin-bottom:26px;
+  }
+
+  /* ── OPTIONS ── */
+  .options{display:flex;flex-direction:column;gap:12px;}
+  .opt{
+    display:flex;align-items:center;gap:14px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--border);
+    border-radius:10px;padding:14px 18px;
+    cursor:pointer;transition:all .25s ease;
+    position:relative;overflow:hidden;
+  }
+  .opt::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,var(--cyan),transparent);
+    opacity:0;transition:opacity .3s;
+  }
+  .opt:hover:not(.locked){
+    border-color:var(--cyan-dim);
+    transform:translateX(4px);
+    box-shadow:0 0 14px rgba(0,212,255,0.1);
+  }
+  .opt:hover:not(.locked)::before{opacity:.06;}
+  .opt-label{
+    font-family:'Orbitron',monospace;
+    font-size:12px;font-weight:700;
+    width:28px;height:28px;min-width:28px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:6px;border:1px solid var(--border);
+    color:var(--cyan);transition:all .25s;
+    position:relative;z-index:1;
+  }
+  .opt-text{font-size:14.5px;line-height:1.5;position:relative;z-index:1;}
+  .opt-icon{margin-left:auto;position:relative;z-index:1;font-size:15px;opacity:0;transition:opacity .3s;}
+
+  /* States */
+  .opt.correct{
+    border-color:var(--green);
+    background:rgba(0,255,136,0.07);
+    animation:correctPulse .6s ease;
+  }
+  .opt.correct .opt-label{background:var(--green);color:#000;border-color:var(--green);}
+  .opt.correct .opt-icon{opacity:1;color:var(--green);}
+  .opt.wrong{
+    border-color:var(--red);
+    background:rgba(255,51,85,0.07);
+    animation:shake .45s ease;
+  }
+  .opt.wrong .opt-label{background:var(--red);color:#fff;border-color:var(--red);}
+  .opt.wrong .opt-icon{opacity:1;color:var(--red);}
+  .opt.locked{cursor:default;}
+
+  @keyframes correctPulse{
+    0%{box-shadow:0 0 0 0 rgba(0,255,136,0)}
+    40%{box-shadow:0 0 0 10px rgba(0,255,136,0.2)}
+    100%{box-shadow:0 0 0 20px rgba(0,255,136,0)}
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)}
+    40%{transform:translateX(7px)}
+    60%{transform:translateX(-5px)}
+    80%{transform:translateX(4px)}
+  }
+
+  /* ── EXPLANATION BOX ── */
+  .explanation{
+    margin-top:16px;padding:14px 18px;
+    background:rgba(0,212,255,0.05);
+    border:1px solid rgba(0,212,255,0.15);
+    border-radius:10px;font-size:13.5px;line-height:1.6;
+    color:var(--text-muted);
+    animation:fadeIn .4s ease;display:none;
+  }
+  .explanation.show{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ── NAV BUTTONS ── */
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:24px;gap:12px;flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Orbitron',monospace;font-size:12px;font-weight:600;
+    letter-spacing:1.5px;padding:11px 24px;border-radius:8px;
+    border:none;cursor:pointer;transition:all .25s;
+    display:flex;align-items:center;gap:8px;
+  }
+  .btn-prev{background:var(--surface);color:var(--text-muted);border:1px solid var(--border);}
+  .btn-prev:hover{border-color:var(--cyan);color:var(--cyan);}
+  .btn-next{
+    background:linear-gradient(135deg,var(--cyan),var(--purple));
+    color:#000;font-weight:700;
+  }
+  .btn-next:hover{filter:brightness(1.15);transform:translateY(-1px);}
+  .btn-submit{
+    background:linear-gradient(135deg,var(--green),var(--cyan));
+    color:#000;font-weight:700;
+  }
+  .btn-submit:hover{filter:brightness(1.15);transform:translateY(-1px);}
+
+  /* ── QUESTION GRID ── */
+  .q-grid-wrap{margin-top:28px;}
+  .q-grid-title{
+    font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;
+    color:var(--text-muted);text-transform:uppercase;margin-bottom:12px;
+  }
+  .q-grid{
+    display:flex;flex-wrap:wrap;gap:7px;
+  }
+  .q-dot{
+    width:32px;height:32px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-family:'Orbitron',monospace;font-weight:600;
+    border:1px solid var(--border);background:var(--surface);
+    color:var(--text-muted);cursor:pointer;transition:all .2s;
+  }
+  .q-dot:hover{border-color:var(--cyan);color:var(--cyan);}
+  .q-dot.answered{background:rgba(0,212,255,0.12);border-color:var(--cyan-dim);color:var(--cyan);}
+  .q-dot.active{background:var(--cyan);color:#000;border-color:var(--cyan);}
+  .q-dot.correct-dot{background:rgba(0,255,136,0.15);border-color:var(--green-dim);color:var(--green);}
+  .q-dot.wrong-dot{background:rgba(255,51,85,0.15);border-color:var(--red-dim);color:var(--red);}
+
+  /* ── RESULT SCREEN ── */
+  #result-screen{display:none;}
+  .result-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:48px 32px;
+    text-align:center;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .result-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));
+  }
+  .score-ring{
+    width:140px;height:140px;border-radius:50%;
+    border:4px solid var(--border);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    margin:0 auto 24px;position:relative;
+    background:radial-gradient(circle,rgba(0,212,255,0.05),transparent);
+  }
+  .score-ring::before{
+    content:'';position:absolute;inset:-4px;border-radius:50%;
+    background:conic-gradient(var(--cyan) var(--pct,0%),var(--border) 0%);
+    z-index:-1;animation:ringFill 1.2s ease forwards;
+  }
+  @keyframes ringFill{from{opacity:0}to{opacity:1}}
+  .score-big{
+    font-family:'Orbitron',monospace;font-size:36px;font-weight:900;
+    background:linear-gradient(135deg,var(--cyan),var(--green));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .score-denom{font-size:14px;color:var(--text-muted);}
+  .result-title{
+    font-family:'Orbitron',monospace;font-size:22px;font-weight:700;
+    margin-bottom:8px;color:var(--cyan);
+  }
+  .result-msg{font-size:14px;color:var(--text-muted);margin-bottom:28px;line-height:1.6;}
+  .result-stats{
+    display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;
+  }
+  .rs-chip{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;padding:14px 20px;min-width:110px;
+  }
+  .rs-val{
+    font-family:'Orbitron',monospace;font-size:20px;font-weight:700;
+  }
+  .rs-lbl{font-size:12px;color:var(--text-muted);margin-top:4px;}
+  .btn-restart{
+    background:linear-gradient(135deg,var(--cyan),var(--purple));
+    color:#000;font-weight:700;font-size:13px;
+    padding:13px 32px;border:none;border-radius:10px;
+    font-family:'Orbitron',monospace;letter-spacing:1.5px;
+    cursor:pointer;transition:all .25s;
+  }
+  .btn-restart:hover{filter:brightness(1.15);transform:translateY(-2px);}
+
+  /* ── START SCREEN ── */
+  #start-screen{
+    text-align:center;padding:40px 0;
+    animation:cardIn .5s ease;
+  }
+  .start-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--radius);padding:50px 32px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .start-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--cyan),var(--purple),var(--green));
+  }
+  .start-icon{font-size:56px;margin-bottom:16px;display:block;}
+  .start-h{
+    font-family:'Orbitron',monospace;font-size:clamp(18px,3vw,26px);
+    font-weight:700;color:var(--cyan);margin-bottom:8px;
+  }
+  .start-sub{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:28px;}
+  .info-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:12px;margin-bottom:32px;
+  }
+  .info-box{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;padding:16px 12px;
+  }
+  .info-box i{color:var(--cyan);font-size:20px;margin-bottom:6px;}
+  .info-val{font-family:'Orbitron',monospace;font-size:18px;font-weight:700;color:var(--text);}
+  .info-lbl{font-size:11px;color:var(--text-muted);margin-top:3px;}
+  .btn-start{
+    background:linear-gradient(135deg,var(--cyan),var(--purple));
+    color:#000;font-weight:800;font-size:14px;
+    padding:15px 42px;border:none;border-radius:10px;
+    font-family:'Orbitron',monospace;letter-spacing:2px;
+    cursor:pointer;transition:all .3s;
+    box-shadow:0 0 30px rgba(0,212,255,0.3);
+  }
+  .btn-start:hover{filter:brightness(1.15);transform:translateY(-2px);box-shadow:0 0 50px rgba(0,212,255,0.4);}
+
+  /* ── FOOTER ── */
+  footer{
+    text-align:center;padding:28px 16px;
+    font-size:12.5px;color:var(--text-muted);
+    border-top:1px solid var(--border);margin-top:40px;
+    position:relative;z-index:1;
+  }
+  footer a{color:var(--cyan);text-decoration:none;transition:color .2s;}
+  footer a:hover{color:var(--green);}
+  footer i{margin:0 5px;}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:540px){
+    .q-card{padding:22px 18px;}
+    .q-text{font-size:15px;}
+    .opt-text{font-size:13.5px;}
+    .nav-row{flex-direction:column;}
+    .btn{width:100%;justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-line">OPTIMIZATION TECHNIQUES</div>
+    <div class="sub-title">BCA — 4th Semester &nbsp;|&nbsp; Course: BCA-4004</div>
+    <div class="divider"></div>
+  </header>
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="start-card">
+      <span class="start-icon">🧠</span>
+      <div class="start-h">MCQ Challenge</div>
+      <div class="start-sub">
+        Test your knowledge of Linear Programming, Game Theory,<br>
+        Replacement Theory, PERT &amp; CPM, and Job Sequencing.
+      </div>
+      <div class="info-grid">
+        <div class="info-box"><i class="fa fa-list-ol"></i><div class="info-val">100</div><div class="info-lbl">Questions</div></div>
+        <div class="info-box"><i class="fa fa-book-open"></i><div class="info-val">5</div><div class="info-lbl">Units</div></div>
+        <div class="info-box"><i class="fa fa-star"></i><div class="info-val">1 pt</div><div class="info-lbl">Per Correct</div></div>
+        <div class="info-box"><i class="fa fa-clock"></i><div class="info-val">∞</div><div class="info-lbl">Time Limit</div></div>
+      </div>
+      <button class="btn-start" onclick="startQuiz()"><i class="fa fa-rocket"></i> &nbsp;START QUIZ</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" style="display:none">
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-chip"><i class="fa fa-trophy"></i> Score: <span id="score-val">0</span></div>
+      <div class="stat-chip"><i class="fa fa-question-circle"></i> <span id="q-counter">1 / 100</span></div>
+      <div class="stat-chip"><i class="fa fa-check-circle"></i> Correct: <span id="correct-val" style="color:var(--green)">0</span> &nbsp;|&nbsp; <i class="fa fa-times-circle" style="color:var(--red)"></i> <span id="wrong-val" style="color:var(--red)">0</span></div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progress-fill" style="width:1%"></div>
+    </div>
+
+    <!-- Question Card -->
+    <div class="q-card" id="q-card">
+      <div class="q-label" id="q-label">Question 01</div>
+      <div class="unit-tag" id="unit-tag">Unit I</div>
+      <div class="q-text" id="q-text">Loading...</div>
+      <div class="options" id="options-wrap"></div>
+      <div class="explanation" id="explanation"></div>
+    </div>
+
+    <!-- Nav -->
+    <div class="nav-row">
+      <button class="btn btn-prev" onclick="navigate(-1)"><i class="fa fa-arrow-left"></i> PREV</button>
+      <button class="btn btn-next" id="btn-next" onclick="navigate(1)">NEXT <i class="fa fa-arrow-right"></i></button>
+      <button class="btn btn-submit" id="btn-submit" style="display:none" onclick="showResult()"><i class="fa fa-flag-checkered"></i> &nbsp;FINISH</button>
+    </div>
+
+    <!-- Question Grid -->
+    <div class="q-grid-wrap">
+      <div class="q-grid-title"><i class="fa fa-th"></i> &nbsp;Question Navigator</div>
+      <div class="q-grid" id="q-grid"></div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen">
+    <div class="result-card">
+      <div class="score-ring" id="score-ring">
+        <div class="score-big" id="res-score">0</div>
+        <div class="score-denom">/ 100</div>
+      </div>
+      <div class="result-title" id="res-title">—</div>
+      <div class="result-msg" id="res-msg">—</div>
+      <div class="result-stats">
+        <div class="rs-chip"><div class="rs-val" style="color:var(--green)" id="res-correct">0</div><div class="rs-lbl">Correct</div></div>
+        <div class="rs-chip"><div class="rs-val" style="color:var(--red)" id="res-wrong">0</div><div class="rs-lbl">Wrong</div></div>
+        <div class="rs-chip"><div class="rs-val" style="color:var(--text-muted)" id="res-skip">0</div><div class="rs-lbl">Skipped</div></div>
+        <div class="rs-chip"><div class="rs-val" style="color:var(--purple)" id="res-pct">0%</div><div class="rs-lbl">Accuracy</div></div>
+      </div>
+      <button class="btn-restart" onclick="restartQuiz()"><i class="fa fa-redo"></i> &nbsp;TRY AGAIN</button>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <i class="fa fa-code"></i> Made by :
+    <a href="https://github.com/Babamosie333" target="_blank" rel="noopener">
+      <i class="fab fa-github"></i> Babamosie333
+    </a>
+    &nbsp;|&nbsp;
+    <i class="fa fa-graduation-cap"></i> BCA-4004 Optimization Techniques
+  </p>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   QUESTION BANK — 100 Questions (5 Units)
+   ═══════════════════════════════════════════════════════ */
+const questions = [
+
+  /* ─── UNIT I : LINEAR PROGRAMMING (Q1–Q25) ─── */
+  {unit:"Unit I",q:"What is the objective function in a Linear Programming Problem (LPP)?",
+   opts:["A function to be optimised (maximised or minimised)","A constraint equation","A feasibility condition","A non-negativity restriction"],
+   ans:0,exp:"The objective function represents the goal of the LPP — either to maximise profit or minimise cost."},
+
+  {unit:"Unit I",q:"Which method is widely used to solve large-scale Linear Programming Problems?",
+   opts:["Graphical method","Hungarian method","Simplex method","North-West Corner method"],
+   ans:2,exp:"The Simplex method is an iterative algebraic algorithm suitable for LPPs with many variables."},
+
+  {unit:"Unit I",q:"The feasible region in a graphical LPP is the set of all points that:",
+   opts:["Satisfy only the objective function","Satisfy all constraints simultaneously","Maximise the objective function","Lie on the x-axis only"],
+   ans:1,exp:"The feasible region contains every point satisfying all constraints including non-negativity."},
+
+  {unit:"Unit I",q:"In the Simplex method, a basic feasible solution has at most how many non-zero variables if there are m constraints?",
+   opts:["m+1","2m","m","m–1"],
+   ans:2,exp:"A basic feasible solution has at most m basic (non-zero) variables corresponding to m constraints."},
+
+  {unit:"Unit I",q:"The dual of a maximisation LPP is a:",
+   opts:["Maximisation problem","Minimisation problem","Integer program","Non-linear program"],
+   ans:1,exp:"By LP duality theory, the dual of a max problem is always a minimisation problem."},
+
+  {unit:"Unit I",q:"Non-negativity constraints in an LPP ensure that:",
+   opts:["Decision variables cannot be negative","The objective function is bounded","All constraints are equalities","The problem has a unique solution"],
+   ans:0,exp:"Non-negativity restricts decision variables (x ≥ 0) since negative quantities are meaningless in most real problems."},
+
+  {unit:"Unit I",q:"Which of the following is a characteristic of a standard form LPP?",
+   opts:["All constraints are inequalities (≤ or ≥)","All constraints are equalities with non-negative variables","Objective function is always minimised","Only two decision variables"],
+   ans:1,exp:"Standard form converts all inequality constraints to equalities by adding slack/surplus variables."},
+
+  {unit:"Unit I",q:"A slack variable is added to a constraint of the type:",
+   opts:["≥","=","≤","None of the above"],
+   ans:2,exp:"A slack variable (s ≥ 0) converts a ≤ constraint into an equality: ax ≤ b → ax + s = b."},
+
+  {unit:"Unit I",q:"An artificial variable is introduced in the Simplex method to:",
+   opts:["Achieve feasibility for ≥ or = constraints","Convert the maximisation to minimisation","Reduce the number of variables","Speed up the simplex iterations"],
+   ans:0,exp:"Artificial variables create an initial basic feasible solution when the starting basis cannot be identified directly."},
+
+  {unit:"Unit I",q:"The Graphical method for solving an LPP is practical only when the number of decision variables is:",
+   opts:["One","Two","Three","More than three"],
+   ans:1,exp:"The graphical method works on a 2D plane, making it practical only for two-variable problems."},
+
+  {unit:"Unit I",q:"What does 'optimal solution' mean in the context of LPP?",
+   opts:["A solution that satisfies only the non-negativity constraints","A feasible solution that gives the best value of the objective function","Any corner point of the feasible region","A solution with all variables equal to zero"],
+   ans:1,exp:"The optimal solution is the feasible solution that maximises or minimises the objective function."},
+
+  {unit:"Unit I",q:"In the Simplex method, the pivot element is chosen as the element in the column corresponding to:",
+   opts:["The most negative coefficient in the objective row (for maximisation)","The most positive coefficient in the objective row","Any arbitrarily chosen column","The constant term column"],
+   ans:0,exp:"The most negative coefficient in the Cj–Zj row (for maximisation) indicates the entering variable."},
+
+  {unit:"Unit I",q:"If the primal LPP has an optimal solution, the dual LPP:",
+   opts:["Has no solution","Also has an optimal solution with the same value","Has an unbounded solution","Has only a feasible solution"],
+   ans:1,exp:"Strong duality theorem: if the primal has an optimal, the dual also has an optimal with the same objective value."},
+
+  {unit:"Unit I",q:"The transportation problem is a special case of:",
+   opts:["Integer programming","Game theory","Linear programming","Non-linear programming"],
+   ans:2,exp:"The transportation problem has a linear objective and linear constraints, making it an LPP."},
+
+  {unit:"Unit I",q:"In a transportation problem, the number of basic variables in a non-degenerate solution with m sources and n destinations is:",
+   opts:["m + n","m × n","m + n – 1","m + n + 1"],
+   ans:2,exp:"A non-degenerate basic feasible solution of a transportation problem has exactly m + n – 1 basic variables."},
+
+  {unit:"Unit I",q:"The Hungarian method is used to solve:",
+   opts:["Transportation problems","Assignment problems","Game theory problems","Queuing problems"],
+   ans:1,exp:"The Hungarian (Munkres) algorithm finds the optimal assignment in polynomial time."},
+
+  {unit:"Unit I",q:"An assignment problem is a special case of the transportation problem where each supply and demand is:",
+   opts:["Zero","One","Infinity","Variable"],
+   ans:1,exp:"In an assignment problem every supply = 1 and every demand = 1, making it a 0-1 integer LP."},
+
+  {unit:"Unit I",q:"Which condition must be satisfied for duality results to hold in LP?",
+   opts:["Problem must be feasible and bounded","Only the primal must be feasible","Only the dual must be bounded","The problem must be non-degenerate"],
+   ans:0,exp:"Strong duality requires both primal and dual to be feasible and bounded."},
+
+  {unit:"Unit I",q:"The North-West Corner method gives an initial basic feasible solution for:",
+   opts:["LPP","Game theory","Transportation problem","Assignment problem"],
+   ans:2,exp:"The North-West Corner method starts at the top-left cell and allocates as much as possible, giving an initial BFS for transportation."},
+
+  {unit:"Unit I",q:"If all constraints of an LPP are of ≥ type with a minimisation objective, which variables are added?",
+   opts:["Slack variables only","Surplus and artificial variables","Artificial variables only","No additional variables needed"],
+   ans:1,exp:"≥ constraints need surplus variables (−s) and artificial variables (+a) to form the initial basis."},
+
+  {unit:"Unit I",q:"In a primal-dual pair, complementary slackness states:",
+   opts:["All primal and dual variables are positive","If a primal variable > 0 then the corresponding dual constraint is binding","Objective values of primal and dual are always different","Dual has no constraints"],
+   ans:1,exp:"Complementary slackness: xj > 0 ⟹ the j-th dual constraint holds as equality, and vice versa."},
+
+  {unit:"Unit I",q:"Degeneracy in the Simplex method occurs when:",
+   opts:["A basic variable takes zero value","All variables are non-negative","The objective function is unbounded","The feasible region is empty"],
+   ans:0,exp:"A degenerate BFS has at least one basic variable equal to zero, potentially causing cycling."},
+
+  {unit:"Unit I",q:"The Graphical formulation of an LPP involves drawing constraint lines and identifying:",
+   opts:["The centroid of the feasible region","Corner (extreme) points of the feasible region","The midpoint of the objective function","The intercepts only"],
+   ans:1,exp:"The optimal solution of an LPP always occurs at a corner (vertex) of the convex feasible region."},
+
+  {unit:"Unit I",q:"In a maximisation LP, the entering variable is the non-basic variable with:",
+   opts:["Smallest Cj – Zj value","Largest positive Cj – Zj value","Zero Cj – Zj value","Largest Zj value"],
+   ans:1,exp:"The variable with the largest positive Cj – Zj gives the maximum rate of improvement in objective value."},
+
+  {unit:"Unit I",q:"The Vogel's Approximation Method (VAM) is used to find:",
+   opts:["Optimal solution of LPP","An initial feasible solution for transportation problem","Saddle point in game theory","Critical path in network"],
+   ans:1,exp:"VAM gives a better initial BFS for transportation problems than NWC or LCM by considering opportunity costs."},
+
+  /* ─── UNIT II : GAME THEORY (Q26–Q50) ─── */
+  {unit:"Unit II",q:"In game theory, a two-person zero-sum game means:",
+   opts:["Both players have the same payoff","The gain of one player equals the loss of the other","Total payoffs of all games sum to zero","Both players use pure strategies"],
+   ans:1,exp:"Zero-sum: what one player gains, the other loses; the sum of payoffs is always zero."},
+
+  {unit:"Unit II",q:"The minimax principle states that each player should:",
+   opts:["Maximise their minimum possible gain (or minimise their maximum loss)","Maximise their maximum possible gain","Minimise their minimum gain","Ignore the opponent's strategy"],
+   ans:0,exp:"Minimax: Player 1 maximises the minimum payoff; Player 2 minimises the maximum payoff."},
+
+  {unit:"Unit II",q:"A saddle point in a game matrix is the element that is simultaneously:",
+   opts:["Maximum in its row and maximum in its column","Minimum in its row and maximum in its column","Minimum in its row and minimum in its column","Maximum in its row and minimum in its column"],
+   ans:1,exp:"A saddle point (minimax = maximin) is the smallest element in its row and the largest in its column."},
+
+  {unit:"Unit II",q:"If a game has a saddle point, the game is said to have a solution in:",
+   opts:["Mixed strategies","Dominant strategies","Pure strategies","Random strategies"],
+   ans:2,exp:"When a saddle point exists, each player has a pure strategy that is optimal."},
+
+  {unit:"Unit II",q:"The value of a game is the payoff at the:",
+   opts:["Maximum payoff element","Saddle point","Minimum payoff element","Diagonal element"],
+   ans:1,exp:"The value of the game is the payoff at the saddle point (if it exists)."},
+
+  {unit:"Unit II",q:"The Maximin value is determined by:",
+   opts:["Finding the maximum of row minima","Finding the minimum of column maxima","Finding the maximum element in the matrix","Finding the minimum element in the matrix"],
+   ans:0,exp:"Maximin = max over rows of (min element in that row) — this is Player 1's best guaranteed payoff."},
+
+  {unit:"Unit II",q:"The Minimax value is determined by:",
+   opts:["Finding the maximum of row minima","Finding the minimum of column maxima","Average of all payoffs","Maximum payoff in the matrix"],
+   ans:1,exp:"Minimax = min over columns of (max element in that column) — Player 2 tries to minimise their loss."},
+
+  {unit:"Unit II",q:"When Maximin = Minimax, the game has a:",
+   opts:["Mixed strategy solution","Dominant strategy","Saddle point","No solution"],
+   ans:2,exp:"When maximin equals minimax, their common value is the saddle point and the value of the game."},
+
+  {unit:"Unit II",q:"Mixed strategies are used in game theory when:",
+   opts:["The game has a saddle point","The game does not have a saddle point","All payoffs are negative","Both players cooperate"],
+   ans:1,exp:"Mixed strategies (probability distributions over pure strategies) are used when no saddle point exists."},
+
+  {unit:"Unit II",q:"Dominance rule in game theory is used to:",
+   opts:["Find the saddle point","Reduce the size of the game matrix","Maximise payoffs for both players","Determine the value of the game directly"],
+   ans:1,exp:"Dominated strategies are removed from the game matrix, simplifying it before solving."},
+
+  {unit:"Unit II",q:"A strategy is said to be dominated if:",
+   opts:["It always gives a higher payoff than other strategies","It always gives a lower payoff than some other strategy","It gives the highest payoff in the matrix","It is a pure strategy"],
+   ans:1,exp:"Strategy i dominates strategy j for a player if every payoff in i is at least as good as in j."},
+
+  {unit:"Unit II",q:"In a 2×2 game without a saddle point, mixed strategy probabilities are found using:",
+   opts:["Simplex method","Algebraic method (odds method)","Graphical method only","Hungarian algorithm"],
+   ans:1,exp:"For a 2×2 game, the algebraic (odds) method directly computes optimal mixed strategy probabilities."},
+
+  {unit:"Unit II",q:"The graphical method for solving a game is applicable when the matrix is of size:",
+   opts:["2×n or m×2","3×3 only","m×n (any)","1×n only"],
+   ans:0,exp:"The graphical method is used for 2×n (two pure strategies for one player) or m×2 games."},
+
+  {unit:"Unit II",q:"In a zero-sum two-person game, the sum of the optimal probabilities for a player's mixed strategy must equal:",
+   opts:["Zero","One","The value of the game","The number of strategies"],
+   ans:1,exp:"Probabilities of a mixed strategy must sum to 1 as they form a probability distribution."},
+
+  {unit:"Unit II",q:"A pure strategy is a strategy where a player:",
+   opts:["Randomly selects an action","Always chooses the same specific action","Chooses based on opponent's move","Copies the opponent's strategy"],
+   ans:1,exp:"A pure strategy is a deterministic choice — the player always picks the same action regardless of randomness."},
+
+  {unit:"Unit II",q:"Nash equilibrium in game theory means:",
+   opts:["Both players maximise payoffs","No player can benefit by unilaterally changing strategy","All strategies are dominant","The game has a unique solution"],
+   ans:1,exp:"Nash equilibrium: given others' strategies, no single player can improve their payoff by switching."},
+
+  {unit:"Unit II",q:"A fair game in game theory is a game whose value is:",
+   opts:["Positive","Negative","Zero","One"],
+   ans:2,exp:"A fair game has a value of zero — neither player has an inherent advantage."},
+
+  {unit:"Unit II",q:"In the algebraic method for a 2×2 game, the probability p for Player 1's strategy 1 is computed from:",
+   opts:["Maximising row averages","Setting expected payoffs equal across both strategies","Minimax theorem directly","Solving a linear system of 4 equations"],
+   ans:1,exp:"Player 1 selects p so that their expected payoff is the same regardless of Player 2's choice, ensuring Player 2 cannot exploit them."},
+
+  {unit:"Unit II",q:"The principle of dominance states that a rational player will never play a:",
+   opts:["Dominant strategy","Dominated strategy","Mixed strategy","Pure strategy"],
+   ans:1,exp:"A rational player will never choose a dominated strategy because there always exists a better or equal alternative."},
+
+  {unit:"Unit II",q:"When solving games by the graphical method for a 2×n game, the optimal strategy corresponds to:",
+   opts:["The maximum of the lower envelope of lines","The minimum of the lower envelope of lines","The average of all line intersections","The intercept of the highest line"],
+   ans:0,exp:"For a 2×n game (maximising player), the optimal mixed strategy is at the maximum of the lower envelope (maximin point)."},
+
+  {unit:"Unit II",q:"In a cooperative game, players may:",
+   opts:["Form coalitions and share payoffs","Never communicate","Always use pure strategies","Only play zero-sum games"],
+   ans:0,exp:"Cooperative game theory allows players to form coalitions and negotiate payoff sharing."},
+
+  {unit:"Unit II",q:"Which of the following is NOT a method to solve a game without a saddle point?",
+   opts:["Algebraic method","Graphical method","Dominance method","North-West Corner method"],
+   ans:3,exp:"The North-West Corner method is used for transportation problems, not for solving games."},
+
+  {unit:"Unit II",q:"In game theory, the payoff matrix rows represent strategies of:",
+   opts:["Both players","Player 2 (minimiser)","Player 1 (maximiser)","The referee"],
+   ans:2,exp:"Convention: rows represent Player 1's (row player/maximiser) strategies; columns represent Player 2's strategies."},
+
+  {unit:"Unit II",q:"If Maximin > Minimax for a game matrix:",
+   opts:["The game has a saddle point","The game has no pure strategy solution","The game is fair","The value of the game is zero"],
+   ans:1,exp:"If maximin < minimax (they are never strictly greater in a valid matrix), a saddle point does not exist and mixed strategies are needed. (In a standard payoff matrix maximin ≤ minimax always.)"},
+
+  {unit:"Unit II",q:"In the graphical method for a 2×n game, each column of the payoff matrix represents:",
+   opts:["A line on the graph","A point on the graph","The value of the game","A probability"],
+   ans:0,exp:"Each strategy of Player 2 (column) gives a linear payoff function of Player 1's mixing probability p, drawn as a line."},
+
+  /* ─── UNIT III : REPLACEMENT THEORY (Q51–Q65) ─── */
+  {unit:"Unit III",q:"Replacement theory deals with problems related to:",
+   opts:["Replacing workers in a factory","Substituting old equipment with new ones at the right time","Scheduling production runs","Assigning jobs to machines"],
+   ans:1,exp:"Replacement theory analyses when ageing/failing items should be replaced to minimise cost or maximise efficiency."},
+
+  {unit:"Unit III",q:"Items that deteriorate gradually over time (e.g., machinery) are analysed using:",
+   opts:["Group replacement model","Individual replacement model","Sequencing model","CPM"],
+   ans:0,exp:"Gradual deterioration (increasing maintenance cost) suits the group/time-based replacement model."},
+
+  {unit:"Unit III",q:"Items that fail suddenly without prior warning are handled by:",
+   opts:["Group replacement policy","Individual replacement policy","Preventive maintenance only","Sequencing"],
+   ans:1,exp:"Individual replacement replaces each item at the time it fails — suitable for items with sudden failure (e.g., light bulbs)."},
+
+  {unit:"Unit III",q:"In replacement of items that deteriorate, the optimal replacement time minimises:",
+   opts:["Total cost of the item","Average annual cost over the item's life","Initial purchase cost","Salvage value"],
+   ans:1,exp:"The optimal replacement time is when the average total cost per period (capital + running) is minimised."},
+
+  {unit:"Unit III",q:"The running (maintenance) cost of a machine generally ________ with age.",
+   opts:["Decreases","Remains constant","Increases","Fluctuates randomly"],
+   ans:2,exp:"As a machine ages, it requires more frequent and expensive repairs, so running cost increases."},
+
+  {unit:"Unit III",q:"The capital cost (depreciation) of a machine generally ________ with age.",
+   opts:["Increases","Remains constant","Decreases","First decreases then increases"],
+   ans:2,exp:"As the machine ages, its resale (salvage) value decreases, so the capital cost (purchase − salvage) decreases over time when spread across more years."},
+
+  {unit:"Unit III",q:"Group replacement policy is economical when:",
+   opts:["Only a few items fail","Items are expensive to replace individually and cheap to replace in bulk","Items are replaced one at a time","Items have infinite life"],
+   ans:1,exp:"Group replacement reduces per-unit cost when bulk replacement is significantly cheaper than individual replacement after each failure."},
+
+  {unit:"Unit III",q:"In group replacement, items are replaced:",
+   opts:["As soon as each one fails","At fixed intervals of time along with failed items","Only when the majority fails","Never proactively"],
+   ans:1,exp:"Group replacement replaces all items at fixed intervals (plus individual replacement of failures within the interval)."},
+
+  {unit:"Unit III",q:"The optimal group replacement interval minimises:",
+   opts:["Total number of replacements","Average cost per unit time","Individual failure cost","Salvage value loss"],
+   ans:1,exp:"The group replacement interval that gives minimum average cost per unit time (period) is the optimal policy."},
+
+  {unit:"Unit III",q:"If the probability of failure in period t is given by p(t), the expected number of failures depends on:",
+   opts:["Only p(1)","The mortality table / probability distribution of item life","The initial cost only","The salvage value only"],
+   ans:1,exp:"Using the mortality table (probability distribution), we compute expected failures in each period to compare replacement policies."},
+
+  {unit:"Unit III",q:"Preventive replacement (before failure) is justified when:",
+   opts:["Cost of failure > cost of preventive replacement","Cost of failure < cost of preventive replacement","Both costs are equal","Item has no failure probability"],
+   ans:0,exp:"If failure cost (including downtime losses) exceeds planned replacement cost, preventive replacement is economical."},
+
+  {unit:"Unit III",q:"The resale value of an item after n years is also known as its:",
+   opts:["Running cost","Salvage value","Replacement cost","Overhead cost"],
+   ans:1,exp:"Salvage (scrap) value is the market value of the item after use — it reduces the effective capital cost."},
+
+  {unit:"Unit III",q:"In replacement theory, the 'total cost' for a machine kept for n years includes:",
+   opts:["Purchase cost only","Purchase cost plus total running cost minus salvage value","Running cost minus purchase cost","Salvage value only"],
+   ans:1,exp:"Total cost = Capital cost (purchase – salvage) + Cumulative running (maintenance) costs over n years."},
+
+  {unit:"Unit III",q:"Which of the following correctly describes 'individual replacement policy'?",
+   opts:["Replace all items at a fixed interval","Replace an item only when it fails","Replace the cheapest item first","Replace based on age of the batch"],
+   ans:1,exp:"Individual policy: each item is replaced only upon failure, suitable when failure is sudden and items are expensive."},
+
+  {unit:"Unit III",q:"The term 'mortality table' in replacement theory refers to:",
+   opts:["A table listing machine prices","A probability table showing the chance of failure in each time period","A table of maintenance costs","A schedule of replacements"],
+   ans:1,exp:"A mortality table gives P(item fails in period t), enabling calculation of expected failures under any replacement policy."},
+
+  /* ─── UNIT IV : PERT & CPM (Q66–Q88) ─── */
+  {unit:"Unit IV",q:"PERT stands for:",
+   opts:["Program Evaluation and Review Technique","Project Estimation and Reporting Tool","Process Evaluation and Resource Tracking","Program Efficiency and Resource Technique"],
+   ans:0,exp:"PERT = Program Evaluation and Review Technique — developed for projects with uncertain activity durations."},
+
+  {unit:"Unit IV",q:"CPM stands for:",
+   opts:["Critical Path Management","Critical Process Method","Critical Path Method","Cost and Progress Monitoring"],
+   ans:2,exp:"CPM = Critical Path Method — developed for projects with deterministic activity durations."},
+
+  {unit:"Unit IV",q:"PERT uses ________ time estimate(s) per activity.",
+   opts:["One","Two","Three","Four"],
+   ans:2,exp:"PERT uses three estimates: Optimistic (a), Most Likely (m), and Pessimistic (b) times."},
+
+  {unit:"Unit IV",q:"The Expected time (te) in PERT is calculated as:",
+   opts:["(a + m + b) / 3","(a + 4m + b) / 6","(a + b) / 2","(m + b) / 2"],
+   ans:1,exp:"te = (a + 4m + b)/6 — a weighted average giving more weight to the most likely time."},
+
+  {unit:"Unit IV",q:"CPM uses ________ time estimate(s) per activity.",
+   opts:["One","Two","Three","Four"],
+   ans:0,exp:"CPM assumes deterministic durations, using a single best-estimate time per activity."},
+
+  {unit:"Unit IV",q:"The Critical Path of a project is the path that:",
+   opts:["Has the minimum total duration","Has the maximum total duration","Has the average duration","Has the minimum number of activities"],
+   ans:1,exp:"The critical path is the longest path from start to finish, determining the minimum project duration."},
+
+  {unit:"Unit IV",q:"Activities on the Critical Path have a total float equal to:",
+   opts:["One","Maximum value","Negative value","Zero"],
+   ans:3,exp:"Critical activities have zero total float — any delay in them directly delays the project."},
+
+  {unit:"Unit IV",q:"Total Float (TF) of an activity is defined as:",
+   opts:["LFT – EFT","LST – EST","LFT – EST – Duration","Both A and B are equivalent"],
+   ans:2,exp:"TF = LFT – EST – Duration = LST – EST = LFT – EFT. It is the maximum delay allowable without delaying the project."},
+
+  {unit:"Unit IV",q:"Earliest Start Time (EST) of an activity is determined by:",
+   opts:["Backward pass through the network","Forward pass through the network","Averaging predecessor durations","Ignoring predecessor activities"],
+   ans:1,exp:"The forward pass (left to right) computes EST and EFT for each activity."},
+
+  {unit:"Unit IV",q:"Latest Finish Time (LFT) is calculated during:",
+   opts:["Forward pass","Backward pass","Both passes simultaneously","CPM scheduling only"],
+   ans:1,exp:"The backward pass (right to left) computes LFT and LST for each activity."},
+
+  {unit:"Unit IV",q:"In a PERT/CPM network, an event is represented by a:",
+   opts:["Arrow","Circle (node)","Rectangle","Diamond"],
+   ans:1,exp:"Events (milestones) are drawn as circles/nodes; activities are drawn as arrows between events."},
+
+  {unit:"Unit IV",q:"A dummy activity in a network diagram is used to:",
+   opts:["Add extra time to the project","Show logical dependencies without consuming time or resources","Increase the project cost","Replace real activities"],
+   ans:1,exp:"Dummy activities (dashed arrows) represent precedence relationships without actual work — duration = 0."},
+
+  {unit:"Unit IV",q:"Free Float of an activity is the float available without affecting the:",
+   opts:["Earliest start of any successor","Latest start of any successor","Project completion time","Slack of predecessor"],
+   ans:0,exp:"Free float = EST of successor – EFT of the activity. Using it does not delay successors' earliest starts."},
+
+  {unit:"Unit IV",q:"In CPM, crashing an activity means:",
+   opts:["Abandoning the activity","Reducing the activity's duration by adding more resources","Increasing the activity's duration","Adding a dummy activity"],
+   ans:1,exp:"Crashing reduces activity duration (at additional cost) to shorten the project completion time."},
+
+  {unit:"Unit IV",q:"The cost slope in CPM crashing is calculated as:",
+   opts:["(Crash Cost – Normal Cost) / (Normal Time – Crash Time)","(Normal Cost – Crash Cost) / (Crash Time – Normal Time)","(Crash Time – Normal Time) / (Crash Cost – Normal Cost)","Normal Cost / Normal Time"],
+   ans:0,exp:"Cost slope = (Crash Cost − Normal Cost) / (Normal Time − Crash Time) — cost increase per unit time saved."},
+
+  {unit:"Unit IV",q:"The main difference between PERT and CPM is:",
+   opts:["PERT is used for construction; CPM for R&D","PERT handles uncertain durations; CPM handles deterministic durations","CPM uses three time estimates; PERT uses one","PERT considers cost; CPM ignores cost"],
+   ans:1,exp:"PERT is probabilistic (uncertain times), while CPM is deterministic — originally developed for plant maintenance scheduling."},
+
+  {unit:"Unit IV",q:"In a project network, the float that is common to all activities is:",
+   opts:["Free float","Independent float","Total float","Interfering float"],
+   ans:2,exp:"Total float is shared along non-critical paths — using one activity's float reduces float available to successors on the same path."},
+
+  {unit:"Unit IV",q:"The variance of project completion time in PERT is the sum of variances of:",
+   opts:["All activities","Activities on the critical path only","Activities with maximum float","Activities with minimum duration"],
+   ans:1,exp:"Project variance = sum of variances of activities on the critical path (each activity variance = ((b−a)/6)²)."},
+
+  {unit:"Unit IV",q:"The standard deviation of a PERT activity with optimistic time a and pessimistic time b is:",
+   opts:["(b – a) / 6","(b – a) / 4","(b + a) / 6","(b – a)²/ 36"],
+   ans:0,exp:"σ = (b – a) / 6 is the PERT approximation for the standard deviation of activity duration."},
+
+  {unit:"Unit IV",q:"Which of the following is an application of CPM?",
+   opts:["R&D projects with uncertain durations","Construction projects like building a dam","Software development","Strategic planning"],
+   ans:1,exp:"CPM was originally applied to construction and engineering projects with well-defined, deterministic activity times."},
+
+  {unit:"Unit IV",q:"Interfering Float is the part of total float that:",
+   opts:["Can be used without affecting successor activities","Cannot be used without affecting the float of successor activities","Is always zero","Equals free float"],
+   ans:1,exp:"Interfering float = Total Float – Free Float. Using it interferes with (delays) the earliest start of successor activities."},
+
+  {unit:"Unit IV",q:"The project completion time equals the duration of:",
+   opts:["The shortest path from start to end","The average of all path durations","The critical (longest) path","The path with fewest activities"],
+   ans:2,exp:"Since all paths must be completed, the project takes as long as the longest (critical) path."},
+
+  {unit:"Unit IV",q:"In a PERT analysis, the probability of completing the project by the scheduled date is calculated using:",
+   opts:["Normal distribution","Poisson distribution","Exponential distribution","Uniform distribution"],
+   ans:0,exp:"PERT uses the normal distribution (via CLT) to find probabilities for project completion time."},
+
+  /* ─── UNIT V : JOB SEQUENCING (Q89–Q100) ─── */
+  {unit:"Unit V",q:"Job sequencing (scheduling) is concerned with:",
+   opts:["Finding the assignment of jobs to workers","Determining the order in which jobs are processed on machines to optimise a criterion","Designing the factory layout","Calculating machine depreciation"],
+   ans:1,exp:"Sequencing determines the optimal processing order for a set of jobs on machines to minimise makespan or idle time."},
+
+  {unit:"Unit V",q:"Johnson's algorithm is used to solve sequencing problems involving:",
+   opts:["n jobs on 1 machine","n jobs on 2 machines","n jobs on 3 machines","n jobs on n machines"],
+   ans:1,exp:"Johnson's algorithm gives the optimal sequence minimising makespan for n jobs on exactly 2 machines."},
+
+  {unit:"Unit V",q:"The objective of Johnson's algorithm is to minimise:",
+   opts:["Total idle time on Machine 1","Total processing time","Total elapsed time (makespan)","Number of jobs"],
+   ans:2,exp:"Johnson's algorithm minimises the total elapsed time (makespan) — the time from start of first job to end of last job."},
+
+  {unit:"Unit V",q:"In Johnson's algorithm for n jobs on 2 machines, the first step is to:",
+   opts:["Sort jobs by Machine 2 processing time","Find the job with the minimum processing time among all times on both machines","Start processing all jobs simultaneously","Assign jobs randomly"],
+   ans:1,exp:"Step 1: Find the job with the smallest processing time across both machines (M1 and M2 times considered together)."},
+
+  {unit:"Unit V",q:"In Johnson's algorithm, if the minimum processing time is on Machine 1, that job is placed:",
+   opts:["At the end of the sequence","At the beginning of the sequence","In the middle","Randomly"],
+   ans:1,exp:"If minimum time is on M1, schedule that job first (beginning) to keep M2 busy as early as possible."},
+
+  {unit:"Unit V",q:"In Johnson's algorithm, if the minimum processing time is on Machine 2, that job is placed:",
+   opts:["At the beginning of the sequence","At the end of the sequence","In the middle","Anywhere"],
+   ans:1,exp:"If minimum time is on M2, schedule that job last (end) to avoid idle time on M2 at the end."},
+
+  {unit:"Unit V",q:"Total elapsed time in a sequencing problem is:",
+   opts:["Sum of all processing times on Machine 1","Time from the start of the first job to the completion of the last job on the last machine","Average processing time per job","Idle time of all machines"],
+   ans:1,exp:"Total elapsed time (makespan) = completion time of the last job on the final machine."},
+
+  {unit:"Unit V",q:"Idle time for a machine in job sequencing is:",
+   opts:["Time when the machine is processing a job","Time when the machine is waiting for a job","Time between two maintenance breaks","Total elapsed time"],
+   ans:1,exp:"Idle time = periods during which a machine has no job to process — minimising idle time improves efficiency."},
+
+  {unit:"Unit V",q:"Johnson's algorithm guarantees an optimal sequence for:",
+   opts:["Any number of machines","Exactly 2 machines","3 machines only","1 machine only"],
+   ans:1,exp:"Johnson's algorithm is provably optimal only for the 2-machine case (n jobs, 2 machines in series)."},
+
+  {unit:"Unit V",q:"For a single machine, the scheduling rule that minimises the average completion time is:",
+   opts:["FIFO (First In First Out)","LIFO (Last In First Out)","SPT (Shortest Processing Time first)","LPT (Longest Processing Time first)"],
+   ans:2,exp:"SPT rule: processing jobs in increasing order of their processing times minimises average (mean) flow time / completion time."},
+
+  {unit:"Unit V",q:"In a 2-machine sequencing problem, the in-out table is used to find:",
+   opts:["The cost of processing jobs","The start and finish times on each machine for each job","The optimal assignment","The probability of failure"],
+   ans:1,exp:"The in-out (timing) table records when each job enters and exits each machine, used to calculate makespan and idle time."},
+
+  {unit:"Unit V",q:"Which of the following is a correct assumption in the basic sequencing problem?",
+   opts:["Jobs can be processed in parallel on the same machine","A machine can process only one job at a time","Job processing times are unknown","Machines have unlimited capacity"],
+   ans:1,exp:"Basic assumption: each machine processes one job at a time, and a job occupies a machine fully during processing."},
+];
+
+/* ═══════════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════════ */
+let current = 0;
+let score = 0;
+let correctCount = 0;
+let wrongCount = 0;
+const answers = new Array(questions.length).fill(null);  // null | index
+const results  = new Array(questions.length).fill(null);  // null | 'correct' | 'wrong'
+
+/* ═══════════════════════════════════════════════════════
+   PARTICLES
+   ═══════════════════════════════════════════════════════ */
+(function(){
+  const canvas=document.getElementById('particles');
+  const ctx=canvas.getContext('2d');
+  let W,H,pts=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  function Pt(){
+    this.x=Math.random()*W;this.y=Math.random()*H;
+    this.vx=(Math.random()-.5)*.3;this.vy=(Math.random()-.5)*.3;
+    this.r=Math.random()*1.5+.5;
+    this.a=Math.random();
+  }
+  for(let i=0;i<80;i++)pts.push(new Pt());
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,212,255,${p.a*.4})`;ctx.fill();
+    });
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(0,212,255,${(1-d/120)*0.12})`;ctx.lineWidth=.5;ctx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ═══════════════════════════════════════════════════════
+   BUILD GRID
+   ═══════════════════════════════════════════════════════ */
+function buildGrid(){
+  const grid=document.getElementById('q-grid');
+  grid.innerHTML='';
+  questions.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='q-dot';d.id=`dot-${i}`;
+    d.textContent=i+1;
+    d.onclick=()=>goTo(i);
+    grid.appendChild(d);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   RENDER QUESTION
+   ═══════════════════════════════════════════════════════ */
+const LABELS=['A','B','C','D'];
+function renderQuestion(idx){
+  const q=questions[idx];
+  document.getElementById('q-label').textContent=`Question ${String(idx+1).padStart(2,'0')}`;
+  document.getElementById('unit-tag').textContent=q.unit;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-counter').textContent=`${idx+1} / ${questions.length}`;
+
+  // Progress bar
+  document.getElementById('progress-fill').style.width=`${((idx+1)/questions.length)*100}%`;
+
+  // Options
+  const wrap=document.getElementById('options-wrap');
+  wrap.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const div=document.createElement('div');
+    div.className='opt';div.id=`opt-${i}`;
+    div.innerHTML=`<div class="opt-label">${LABELS[i]}</div>
+                   <div class="opt-text">${opt}</div>
+                   <div class="opt-icon"><i class="fa"></i></div>`;
+    div.onclick=()=>selectAnswer(idx,i);
+    wrap.appendChild(div);
+  });
+
+  // Explanation
+  const exp=document.getElementById('explanation');
+  exp.classList.remove('show');exp.textContent='';
+
+  // If already answered, restore state
+  if(answers[idx]!==null){
+    lockOptions(idx);
+  }
+
+  // Submit / Next button
+  document.getElementById('btn-next').style.display= idx<questions.length-1?'flex':'none';
+  document.getElementById('btn-submit').style.display= idx===questions.length-1?'flex':'none';
+
+  // Animate card
+  const card=document.getElementById('q-card');
+  card.style.animation='none';
+  requestAnimationFrame(()=>{card.style.animation='cardIn .4s ease';});
+
+  // Update grid highlight
+  updateGrid(idx);
+}
+
+function selectAnswer(qIdx,optIdx){
+  if(answers[qIdx]!==null) return; // already answered
+  answers[qIdx]=optIdx;
+  const isCorrect=optIdx===questions[qIdx].ans;
+  results[qIdx]=isCorrect?'correct':'wrong';
+  if(isCorrect){score++;correctCount++;}else{wrongCount++;}
+  updateScoreDisplay();
+  lockOptions(qIdx);
+  updateGrid(qIdx);
+
+  // Auto-advance after 1.3 s (gives time to see feedback)
+  setTimeout(()=>{
+    if(qIdx < questions.length - 1){
+      current = qIdx + 1;
+      renderQuestion(current);
+    } else {
+      showResult();
+    }
+  }, 1300);
+}
+
+function lockOptions(qIdx){
+  const q=questions[qIdx];
+  const chosen=answers[qIdx];
+  q.opts.forEach((_,i)=>{
+    const el=document.getElementById(`opt-${i}`);
+    if(!el)return;
+    el.classList.add('locked');
+    if(i===q.ans){
+      el.classList.add('correct');
+      el.querySelector('.opt-icon i').className='fa fa-check-circle';
+    } else if(i===chosen && chosen!==q.ans){
+      el.classList.add('wrong');
+      el.querySelector('.opt-icon i').className='fa fa-times-circle';
+    }
+  });
+  // Show explanation
+  const exp=document.getElementById('explanation');
+  exp.innerHTML=`<i class="fa fa-lightbulb" style="color:var(--cyan);margin-right:6px"></i><strong>Explanation:</strong> ${q.exp}`;
+  exp.classList.add('show');
+}
+
+function updateScoreDisplay(){
+  document.getElementById('score-val').textContent=score;
+  document.getElementById('correct-val').textContent=correctCount;
+  document.getElementById('wrong-val').textContent=wrongCount;
+}
+
+function updateGrid(active){
+  questions.forEach((_,i)=>{
+    const d=document.getElementById(`dot-${i}`);
+    if(!d)return;
+    d.className='q-dot';
+    if(i===active) d.classList.add('active');
+    else if(results[i]==='correct') d.classList.add('correct-dot');
+    else if(results[i]==='wrong') d.classList.add('wrong-dot');
+    else if(answers[i]!==null) d.classList.add('answered');
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════════════════ */
+function navigate(dir){
+  const next=current+dir;
+  if(next<0||next>=questions.length)return;
+  current=next;
+  renderQuestion(current);
+}
+function goTo(idx){current=idx;renderQuestion(current);}
+
+/* ═══════════════════════════════════════════════════════
+   START / RESTART
+   ═══════════════════════════════════════════════════════ */
+function startQuiz(){
+  document.getElementById('start-screen').style.display='none';
+  document.getElementById('quiz-screen').style.display='block';
+  buildGrid();
+  renderQuestion(0);
+}
+
+function restartQuiz(){
+  score=0;correctCount=0;wrongCount=0;current=0;
+  answers.fill(null);results.fill(null);
+  document.getElementById('result-screen').style.display='none';
+  document.getElementById('quiz-screen').style.display='block';
+  updateScoreDisplay();
+  buildGrid();
+  renderQuestion(0);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESULT
+   ═══════════════════════════════════════════════════════ */
+function showResult(){
+  document.getElementById('quiz-screen').style.display='none';
+  const rs=document.getElementById('result-screen');
+  rs.style.display='block';
+
+  const skipped=answers.filter(a=>a===null).length;
+  const pct=Math.round((correctCount/questions.length)*100);
+
+  document.getElementById('res-score').textContent=score;
+  document.getElementById('res-correct').textContent=correctCount;
+  document.getElementById('res-wrong').textContent=wrongCount;
+  document.getElementById('res-skip').textContent=skipped;
+  document.getElementById('res-pct').textContent=pct+'%';
+
+  let title,msg;
+  if(pct>=90){title='🏆 Outstanding!';msg='You have mastered Optimization Techniques. Excellent performance!';}
+  else if(pct>=75){title='🎯 Great Work!';msg='Strong grasp of the subject. Keep revising the tricky areas.';}
+  else if(pct>=60){title='👍 Good Job!';msg='Decent performance. Review your weaker units and try again.';}
+  else if(pct>=40){title='📚 Keep Going!';msg='You need more practice. Revisit the syllabus and retake the quiz.';}
+  else{title='💡 Don\'t Give Up!';msg='Go through the course material carefully and try again. You can do it!';}
+
+  document.getElementById('res-title').textContent=title;
+  document.getElementById('res-msg').textContent=msg;
+
+  // Animate ring
+  document.getElementById('score-ring').style.setProperty('--pct',pct+'%');
+
+  rs.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
